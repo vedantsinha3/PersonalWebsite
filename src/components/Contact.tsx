@@ -1,19 +1,19 @@
-import { Mail, Github, Linkedin, ArrowUpRight } from 'lucide-react'
+import { Mail, Github, Linkedin } from 'lucide-react'
 
 function Contact() {
   return (
-    <section id="contact" className="section text-center">
-      <div className="container">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Let's Get In Touch</h2>
-        <p className="mt-4 max-w-xl mx-auto text-neutral-300">
-          I'm currently seeking new opportunities and am always open to a chat. Whether you have a question or just want to connect, my inbox is always open.
-        </p>
-        
-        {/* Social Links & Email */}
-        <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
+    <section id="contact" className="container py-10">
+      <div className="tile-accent flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Let's work together</h2>
+          <p className="mt-2 text-sm text-neutral-700 max-w-md">
+            Currently seeking new opportunities. Whether you have a question or just want to connect, my inbox is open.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href="mailto:vedantsinha3@gmail.com"
-            className="flex items-center justify-center rounded-lg bg-white text-neutral-900 px-5 py-2.5 text-sm font-medium transition hover:bg-neutral-200"
+            className="inline-flex items-center rounded-lg bg-neutral-900 text-white px-5 py-2.5 text-sm font-semibold hover:bg-neutral-800 transition-colors"
           >
             <Mail className="h-4 w-4 mr-2" />
             Email Me
@@ -22,28 +22,19 @@ function Contact() {
             href="https://www.linkedin.com/in/vedantsinha3"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center text-sm text-neutral-300 transition hover:text-white"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-lg border border-neutral-300 text-blue-600 hover:bg-blue-50 transition-colors"
+            aria-label="LinkedIn"
           >
-            <Linkedin className="h-5 w-5 mr-2" />
-            LinkedIn
+            <Linkedin className="h-4 w-4" />
           </a>
           <a
             href="https://github.com/vedantsinha3"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center text-sm text-neutral-300 transition hover:text-white"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-lg border border-neutral-300 text-blue-600 hover:bg-blue-50 transition-colors"
+            aria-label="GitHub"
           >
-            <Github className="h-5 w-5 mr-2" />
-            GitHub
-          </a>
-          <a
-            href="https://vsinha.fyi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center text-sm text-neutral-300 transition hover:text-white"
-          >
-            <ArrowUpRight className="h-5 w-5 mr-2" />
-            vsinha.fyi
+            <Github className="h-4 w-4" />
           </a>
         </div>
       </div>

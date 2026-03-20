@@ -3,42 +3,38 @@ import { HiArrowUp } from 'react-icons/hi'
 
 function Footer() {
   return (
-    <footer className="border-t border-white/10 py-8">
-      <div className="container flex flex-col items-center justify-between gap-6 md:h-16 md:flex-row">
-        <p className="text-sm text-neutral-400">
-          © {new Date().getFullYear()} Vedant Sinha. All rights reserved.
+    <footer className="container py-8">
+      <div className="flex flex-col items-center justify-between gap-4 border-t border-neutral-200 pt-8 md:flex-row">
+        <p className="text-xs text-neutral-500">
+          &copy; {new Date().getFullYear()} Vedant Sinha
         </p>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <a
             href="https://github.com/vedantsinha3"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="text-neutral-300 transition-colors hover:text-white"
+            className="text-neutral-500 transition-colors hover:text-blue-600"
           >
-            <SiGithub size={20} />
+            <SiGithub size={16} />
           </a>
-
           <a
             href="https://www.linkedin.com/in/vedantsinha3"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="text-neutral-300 transition-colors hover:text-white"
+            className="text-neutral-500 transition-colors hover:text-blue-600"
           >
-            <SiLinkedin size={20} />
+            <SiLinkedin size={16} />
           </a>
-
-          {/* Vertical divider */}
-          <div className="h-6 w-px bg-white/10" aria-hidden="true" />
-
+          <div className="h-4 w-px bg-neutral-200" aria-hidden="true" />
           <a
             href="#home"
-            aria-label="Go to top of page"
-            className="group flex items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5 text-sm text-neutral-300 transition-colors hover:bg-white/5 hover:text-white"
+            aria-label="Back to top"
+            className="group flex items-center gap-1.5 text-xs text-neutral-500 hover:text-blue-600 transition-colors"
           >
-            Back to Top
+            Top
             <HiArrowUp className="transition-transform group-hover:-translate-y-0.5" />
           </a>
         </div>
