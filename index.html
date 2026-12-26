@@ -2,14 +2,167 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio showcasing projects, experience, and contact info." />
-    <meta name="theme-color" content="#0b0f1a" />
-    <title>Vedant Sinha — Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vedant Sinha</title>
+    <meta name="description" content="Vedant Sinha is a systems test engineer at Zoox who also builds web and mobile apps." />
+    <meta name="theme-color" content="#f4f4f2" />
+    <link rel="canonical" href="https://vsinha.fyi/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vsinha.fyi/" />
+    <meta property="og:title" content="Vedant Sinha" />
+    <meta property="og:description" content="Systems test engineer at Zoox. Also builds web and mobile apps." />
+    <meta property="og:image" content="https://vsinha.fyi/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- With the cube running, its sides are the site and the plain page below is hidden.
+         If the script can't load, the plain page shows instead. -->
+    <script>document.documentElement.classList.add('cube-only')</script>
+    <script type="module" src="/src/main.ts" onerror="document.documentElement.classList.remove('cube-only')"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip plain" href="#work">Skip to work</a>
+    <header class="hero">
+      <nav class="menu plain" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="mailto:vedantsinha3@gmail.com">Email</a>
+      </nav>
+      <div class="intro">
+        <h1>Vedant Sinha</h1>
+        <p>I’m a systems test engineer at Zoox, where I test autonomy software for self-driving vehicles.</p>
+        <p>I also build my own apps: a speedcubing timer, a music ranker, a workout log. My best cube solve is 9.8 seconds.</p>
+      </div>
+      <div class="puzzle">
+        <div class="stage" tabindex="0" role="application" aria-label="Rubik’s cube. Press U, D, L, R, F or B to turn a side, Shift to reverse, left and right arrows to look around.">
+          <div class="cube"></div>
+        </div>
+        <div class="controls">
+          <button type="button" data-do="scramble">Scramble</button>
+          <button type="button" data-do="solve">Solve</button>
+          <p class="status" role="status"></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="plain">
+      <section id="work" class="work">
+        <h2>Work</h2>
+        <ul class="jobs">
+          <li>
+            <div>
+              <h3>Zoox</h3>
+              <p>Systems Test Engineer</p>
+            </div>
+            <p>Test autonomy software before it’s released to vehicles. Validate new releases, track down what went wrong when a test fails, and work with engineering teams to get issues fixed. Write Python tools that make the testing easier.</p>
+            <span>May 2026 to now</span>
+          </li>
+          <li>
+            <div>
+              <h3>4L Data Intelligence</h3>
+              <p>Machine Learning Engineer Intern</p>
+            </div>
+            <p>Built Python services that classified 10,000+ enterprise documents, and connected ML services to Snowflake.</p>
+            <span>May 2025 to Aug 2025</span>
+          </li>
+          <li>
+            <div>
+              <h3>SAM Singapore Math</h3>
+              <p>Math Teacher</p>
+            </div>
+            <p>Taught math to students aged 6 to 18.</p>
+            <span>Jul 2024 to Sep 2025</span>
+          </li>
+          <li>
+            <div>
+              <h3>theCoderSchool</h3>
+              <p>Coding Instructor</p>
+            </div>
+            <p>Taught Python, C and C++ through projects.</p>
+            <span>Nov 2023 to Jun 2024</span>
+          </li>
+          <li>
+            <div>
+              <h3>Labcorp</h3>
+              <p>Engineering Intern</p>
+            </div>
+            <p>Automated data-quality checks for compliance reporting.</p>
+            <span>May 2023 to Aug 2023</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <div class="shots">
+          <article>
+            <a href="https://cubetime-kappa.vercel.app/"><img src="/projects/cubemeter.jpg" width="1600" height="1000" alt="Cubemeter’s statistics: best 9.80, worst 16.08, mean 13.48" loading="lazy" /></a>
+            <h3>Cubemeter</h3>
+            <p>A speedcubing timer. Hold space, let go, solve. It generates the scrambles, keeps separate sessions, and works out the averages cubers care about, +2s and DNFs included. (The 9.80 in the picture is mine. The other times are samples.)</p>
+            <p class="links"><a href="https://cubetime-kappa.vercel.app/">Use the timer</a> <a href="https://github.com/vedantsinha3/CubeTimer">Code</a></p>
+          </article>
+          <article>
+            <a href="https://wordle-helper-sepia.vercel.app/"><img src="/projects/wordle.jpg" width="1600" height="1000" alt="Wordle Helper with CRANE entered and LIGHT suggested as the next guess" loading="lazy" /></a>
+            <h3>Wordle Helper</h3>
+            <p>Enter your guesses and it ranks what to play next by how much each word would narrow down the 2,315 possible answers. React in front, Flask behind.</p>
+            <p class="links"><a href="https://wordle-helper-sepia.vercel.app/">Try it</a> <a href="https://github.com/vedantsinha3/Wordle-Helper">Code</a></p>
+          </article>
+        </div>
+        <ul class="more">
+          <li>
+            <h3>Melly</h3>
+            <p>Ranks the songs you’ve heard by asking which of two you prefer. It’s a binary search, so placing a song in a list of 100 takes about seven questions. Expo, Supabase and the Spotify API.</p>
+            <a href="https://github.com/vedantsinha3/melly">Code</a>
+          </li>
+          <li>
+            <h3>LiftLog</h3>
+            <p>An iOS workout log with templates, live volume and set-by-set history. SwiftUI and SwiftData.</p>
+            <a href="https://github.com/vedantsinha3/LiftLog">Code</a>
+          </li>
+          <li>
+            <h3>Owligator</h3>
+            <p>Catalogs wine bottles from photos. Shipped to a pilot customer in 2025.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="cubing" class="split cubing">
+        <h2>Cubing</h2>
+        <div>
+          <p class="lead">My best solve is 9.8 seconds. If you have a cube nearby, see how close you get.</p>
+          <div class="timer">
+            <p class="scramble"></p>
+            <button type="button" class="clock">0.00</button>
+            <p class="result" role="status">Hold the timer, or hold space while it’s selected. Let go to start, press to stop.</p>
+          </div>
+          <p>For real practice, use <a href="https://cubetime-kappa.vercel.app/">Cubemeter</a>, the timer I built. It keeps your history and averages.</p>
+        </div>
+      </section>
+
+      <section id="about" class="split">
+        <h2>About</h2>
+        <div>
+          <p class="lead">I finished a B.S. in computer science and engineering at UC Merced in December 2025. Away from a screen I play basketball, run, golf and solve cubes.</p>
+          <p>At work I mostly use Python and SQL. My own projects are mostly TypeScript and React, with Swift for iOS.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="split contact plain">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:vedantsinha3@gmail.com">vedantsinha3@gmail.com</a></li>
+        <li><a href="https://github.com/vedantsinha3">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/vedantsinha3">LinkedIn</a></li>
+        <li><a href="/Vedant-Sinha-Resume.pdf">Resume</a></li>
+      </ul>
+    </footer>
+
+    <template id="resume">
+      <h2>Resume</h2>
+      <p class="links"><a href="/Vedant-Sinha-Resume.pdf">Open the PDF</a> <a href="/Vedant-Sinha-Resume.pdf" download>Download it</a></p>
+      <a class="sheet" href="/Vedant-Sinha-Resume.pdf"><img src="/resume.png" width="1530" height="1980" alt="One-page resume for Vedant Sinha. Open the PDF for selectable text." /></a>
+    </template>
   </body>
 </html>

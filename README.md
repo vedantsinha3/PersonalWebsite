@@ -1,41 +1,14 @@
-# Portfolio 2025 — React + TypeScript + Vite + Tailwind
+# vsinha.fyi
 
-Sleek, simple personal portfolio using React, TypeScript, Vite, and Tailwind CSS.
+Personal site. Plain HTML and CSS, plus one TypeScript module for the cube, built with Vite.
 
-## Setup
+- `index.html`: all the content
+- `src/style.css`: all the styling
+- `src/cube.ts`: the working 3x3, and which section is on which side
+- `src/panels.ts`: opens a section from the cube
+- `src/timer.ts`: the timer on the Cubing side
 
-Install dependencies:
+The cube is the navigation. The sections in `index.html` are hidden while it runs and copied into
+full-screen panels; if the script can't load, they show as a plain scrolling page.
 
-```bash
-npm install
-```
-
-Run the dev server:
-
-```bash
-npm run dev
-```
-
-Build for production:
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
-## Customize
-
-- Update site title and meta in `index.html`.
-- Edit content in components under `src/components/`.
-- Update project data in `src/data/projects.ts`.
-
-## Notes
-
-- Tailwind is wired via `src/index.css` with `@import "tailwindcss"` (v4).
-- Smooth scrolling is enabled globally and active nav highlights on scroll.
-# PersonalWebsite
+`npm run dev` to work on it, `npm run build` to build. Pushing to `main` deploys to GitHub Pages.
