@@ -32,7 +32,7 @@
       <div class="intro">
         <h1>Vedant Sinha</h1>
         <p>I’m a systems test engineer at Zoox, where I test autonomy software for self-driving vehicles.</p>
-        <p>I also build my own apps: a speedcubing timer, a music ranker, a workout log. My best cube solve is 9.8 seconds.</p>
+        <p>I build the datasets and tools that help test it. Before that, I shipped a computer vision app to a pilot customer.</p>
       </div>
       <div class="puzzle">
         <div class="stage" tabindex="0" role="application" aria-label="Rubik’s cube. Press U, D, L, R, F or B to turn a side, Shift to reverse, arrow keys to look around.">
@@ -49,38 +49,42 @@
     <main class="plain">
       <section id="work" class="work">
         <h2>Work</h2>
-        <ul class="jobs">
-          <li>
-            <div>
-              <h3>Zoox</h3>
-              <p>Systems Test Engineer</p>
+        <article class="feature">
+          <div>
+            <h3>Zoox</h3>
+            <p>Systems Test Engineer</p>
+            <p>May 2026 to now</p>
+          </div>
+          <div>
+            <p class="lead">I test autonomy software before it’s released to vehicles, and track down what went wrong when a test fails.</p>
+            <div class="points">
+              <div>
+                <h4>Focused datasets</h4>
+                <p>I build datasets that each test one specific thing, then track what they turn up with engineering teams.</p>
+              </div>
+              <div>
+                <h4>Tools and dashboards</h4>
+                <p>I build Python tools and dashboards that make test results easier to follow.</p>
+              </div>
             </div>
-            <p>Test autonomy software before it’s released to vehicles. Validate new releases, track down what went wrong when a test fails, and work with engineering teams to get issues fixed. Write Python tools that make the testing easier.</p>
-            <span>May 2026 to now</span>
-          </li>
+          </div>
+        </article>
+        <ul class="jobs">
           <li>
             <div>
               <h3>4L Data Intelligence</h3>
               <p>Machine Learning Engineer Intern</p>
             </div>
-            <p>Built Python services that classified 10,000+ enterprise documents, and connected ML services to Snowflake.</p>
+            <p>Built Python services that classified 10,000+ enterprise documents and improved pipeline throughput by 15%. Cut end-to-end latency by 25%, and connected the ML services to Snowflake.</p>
             <span>May 2025 to Aug 2025</span>
           </li>
           <li>
             <div>
-              <h3>SAM Singapore Math</h3>
-              <p>Math Teacher</p>
+              <h3>Teaching</h3>
+              <p>SAM Singapore Math and theCoderSchool</p>
             </div>
-            <p>Taught math to students aged 6 to 18.</p>
-            <span>Jul 2024 to Sep 2025</span>
-          </li>
-          <li>
-            <div>
-              <h3>theCoderSchool</h3>
-              <p>Coding Instructor</p>
-            </div>
-            <p>Taught Python, C and C++ through projects.</p>
-            <span>Nov 2023 to Jun 2024</span>
+            <p>Taught math to students aged 6 to 18, and Python, C and C++ through projects.</p>
+            <span>Nov 2023 to Sep 2025</span>
           </li>
           <li>
             <div>
@@ -95,34 +99,49 @@
 
       <section id="projects" class="projects">
         <h2>Projects</h2>
-        <div class="shots">
-          <article>
-            <a href="https://cubetime-kappa.vercel.app/"><img src="/projects/cubemeter.jpg" width="1600" height="1000" alt="Cubemeter’s statistics: best 9.80, worst 16.08, mean 13.48" loading="lazy" /></a>
+        <article class="feature">
+          <div>
+            <h3>Owligator</h3>
+            <p>Computer vision for wine</p>
+            <p>Jan 2025 to Aug 2025</p>
+          </div>
+          <div>
+            <p class="lead">Turns photos of wine bottles into a catalog. It has cataloged more than 1,000 bottles, and shipped to a pilot customer.</p>
+            <div class="points">
+              <div>
+                <h4>Reading the bottle</h4>
+                <p>GPT-4 Vision and OpenCV identify each bottle. Enhancing the photos first, with Real-ESRGAN, improved recognition accuracy by 18%.</p>
+              </div>
+              <div>
+                <h4>Keeping it fast</h4>
+                <p>A Flask API takes hundreds of uploads at once and responds in under 200 ms. The catalog itself is a React app.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="shot">
+          <a href="https://cubetime-kappa.vercel.app/"><img src="/projects/cubemeter.jpg" width="1600" height="1000" alt="Cubemeter ready to time a solve, with a scramble above the clock" loading="lazy" /></a>
+          <div>
             <h3>Cubemeter</h3>
-            <p>A speedcubing timer. Hold space, let go, solve. It generates the scrambles, keeps separate sessions, and works out the averages cubers care about, +2s and DNFs included. (The 9.80 in the picture is mine. The other times are samples.)</p>
+            <p>A speedcubing timer. Hold space, let go, solve. It generates the scrambles, keeps separate sessions, and works out the averages cubers care about, +2s and DNFs included.</p>
             <p class="links"><a href="https://cubetime-kappa.vercel.app/">Use the timer</a> <a href="https://github.com/vedantsinha3/CubeTimer">Code</a></p>
-          </article>
-          <article>
-            <a href="https://wordle-helper-sepia.vercel.app/"><img src="/projects/wordle.jpg" width="1600" height="1000" alt="Wordle Helper with CRANE entered and LIGHT suggested as the next guess" loading="lazy" /></a>
-            <h3>Wordle Helper</h3>
-            <p>Enter your guesses and it ranks what to play next by how much each word would narrow down the 2,315 possible answers. React in front, Flask behind.</p>
-            <p class="links"><a href="https://wordle-helper-sepia.vercel.app/">Try it</a> <a href="https://github.com/vedantsinha3/Wordle-Helper">Code</a></p>
-          </article>
-        </div>
+          </div>
+        </article>
         <ul class="more">
+          <li>
+            <h3>Wordle Helper</h3>
+            <p>Enter your guesses and it ranks what to play next by how much each word would narrow down the 2,315 possible answers. It all runs in your browser.</p>
+            <p class="links"><a href="https://wordle-helper-sepia.vercel.app/">Try it</a> <a href="https://github.com/vedantsinha3/Wordle-Helper">Code</a></p>
+          </li>
           <li>
             <h3>Melly</h3>
             <p>Ranks the songs you’ve heard by asking which of two you prefer. It’s a binary search, so placing a song in a list of 100 takes about seven questions. Expo, Supabase and the Spotify API.</p>
-            <a href="https://github.com/vedantsinha3/melly">Code</a>
+            <p class="links"><a href="https://github.com/vedantsinha3/melly">Code</a></p>
           </li>
           <li>
             <h3>LiftLog</h3>
             <p>An iOS workout log with templates, live volume and set-by-set history. SwiftUI and SwiftData.</p>
-            <a href="https://github.com/vedantsinha3/LiftLog">Code</a>
-          </li>
-          <li>
-            <h3>Owligator</h3>
-            <p>Catalogs wine bottles from photos. Shipped to a pilot customer in 2025.</p>
+            <p class="links"><a href="https://github.com/vedantsinha3/LiftLog">Code</a></p>
           </li>
         </ul>
       </section>
@@ -185,6 +204,43 @@
       <h2>Resume</h2>
       <p class="links"><a href="/Vedant-Sinha-Resume.pdf">Open the PDF</a> <a href="/Vedant-Sinha-Resume.pdf" download>Download it</a></p>
       <a class="sheet" href="/Vedant-Sinha-Resume.pdf"><img src="/resume.png" width="1530" height="1980" alt="One-page resume for Vedant Sinha. Open the PDF for selectable text." /></a>
+      <!-- The page image is unreadable on a phone, so small screens get this instead. -->
+      <div class="resume-text">
+        <h3>Experience</h3>
+        <h4>Zoox, Systems Test Engineer</h4>
+        <p>San Diego, May 2026 to now</p>
+        <ul>
+          <li>Test autonomy software before it is released to vehicles, validating new releases and tracking down the cause when a test fails.</li>
+          <li>Develop Python automation and reporting tools to streamline validation workflows.</li>
+          <li>Lead cross-functional issue triage, collaborating with engineering teams to support timely autonomy software releases.</li>
+        </ul>
+        <h4>4L Data Intelligence, Machine Learning Engineer Intern</h4>
+        <p>San Ramon, May 2025 to Aug 2025</p>
+        <ul>
+          <li>Built and deployed Python data processing services that classify 10,000+ enterprise documents, improving pipeline throughput by 15%.</li>
+          <li>Integrated ML services with Snowflake for ingesting and querying large healthcare datasets.</li>
+          <li>Optimized batch and inference workflows, reducing end-to-end latency by 25%.</li>
+        </ul>
+        <h3>Projects</h3>
+        <h4>Cubemeter, React and TypeScript</h4>
+        <p>Jan 2026</p>
+        <ul>
+          <li>Built a speedcubing timer with spacebar and touch controls, WCA-style scrambles and saved history.</li>
+          <li>Added sessions, WCA-style averages and +2/DNF penalties.</li>
+        </ul>
+        <h4>Owligator, full-stack computer vision platform</h4>
+        <p>Jan 2025 to Aug 2025</p>
+        <ul>
+          <li>Built a pipeline with GPT-4 Vision and OpenCV that cataloged 1,000+ wine bottles, improving recognition accuracy by 18% with Real-ESRGAN image enhancement.</li>
+          <li>Built a Flask REST API that handles hundreds of concurrent image uploads with sub-200ms response times.</li>
+          <li>Built the React frontend and shipped it to a pilot customer.</li>
+        </ul>
+        <h3>Education</h3>
+        <h4>University of California, Merced</h4>
+        <p>B.S. in Computer Science and Engineering, Dec 2025</p>
+        <h3>Skills</h3>
+        <p>Python, JavaScript, TypeScript, C++, SQL, Swift, Java, C, C# and Ruby. React, Next.js, Flask, FastAPI, Node.js, OpenCV, PyTorch, NumPy and Pandas. PostgreSQL, MongoDB, Snowflake, AWS, Docker and Kubernetes.</p>
+      </div>
     </template>
   </body>
 </html>

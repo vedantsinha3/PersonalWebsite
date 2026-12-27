@@ -39,9 +39,15 @@ function shuffled<T>(items: T[]) {
   return a
 }
 
-/** Wrap a note onto the rows, one color per word. When it runs out of room the oldest words go. */
+// "Vedant," is one sticker too long for a row, so the comma stays off the cube.
+function fitted(word: string) {
+  const bare = [...word.replace(/[.,;:!?]+$/, '')]
+  return bare.length === ROOM[0] ? bare : [...word]
+}
+
+/** Wrap a note onto the rows, one color per word. A long note shows its beginning. */
 function layOut(note: string): Glyph[] {
-  const words = note.trim().split(/\s+/).map((word, i) => ({ chars: [...word], color: WORD_COLORS[i % WORD_COLORS.length] }))
+  const words = note.trim().split(/\s+/).map((word, i) => ({ chars: fitted(word), color: WORD_COLORS[i % WORD_COLORS.length] }))
   const starts = ROOM.map((_, r) => ROOM.slice(0, r).reduce((a, b) => a + b, 0))
   const place = (list: typeof words) => {
     const out: Glyph[] = ADDRESS.map(() => ({ ch: '', color: 'B' }))
@@ -65,12 +71,14 @@ function layOut(note: string): Glyph[] {
     }
     return out
   }
-  for (let i = 0; i < words.length; i++) {
-    const fit = place(words.slice(i))
+  const all = place(words)
+  if (all) return all
+  for (let n = words.length - 1; n > 0; n--) {
+    const last = words[n - 1]
+    const fit = place([...words.slice(0, n - 1), { ...last, chars: [...last.chars, '…'] }])
     if (fit) return fit
   }
-  const last = words[words.length - 1]
-  return place([{ ...last, chars: last.chars.slice(-ADDRESS.length) }])!
+  return place([{ ...words[0], chars: [...words[0].chars.slice(0, ADDRESS.length - 1), '…'] }])!
 }
 
 /** Returns a function that removes its listeners. */
@@ -215,13 +223,13 @@ export function mountAddress(root: HTMLElement) {
   })
 
   // The note
-  const form = document.createElement('form')
+  const form = document.createElement('div')
   form.className = 'note'
   form.innerHTML = `
     <label for="note">Write me a note</label>
-    <input id="note" type="text" maxlength="100" autocomplete="off" enterkeyhint="send" aria-describedby="note-hint" />
-    <p id="note-hint">It goes on the cube as you type, and Send puts it in an email. You can turn the rows, too.</p>`
-  const input = form.querySelector('input')!
+    <textarea id="note" rows="2" maxlength="1500" aria-describedby="note-hint"></textarea>
+    <p id="note-hint">It starts on the cube, and Send opens all of it as an email. You can turn the rows, too.</p>`
+  const input = form.querySelector('textarea')!
 
   const paint = (l: Letter) => {
     l.shown = l.next
@@ -253,16 +261,12 @@ export function mountAddress(root: HTMLElement) {
     write.firstElementChild!.textContent = note ? 'Send' : 'Write'
     write.dataset.sticker = note ? 'D' : 'U'
     write.setAttribute('aria-label', note ? 'Send your note by email' : 'Write me an email')
-    write.href = note ? `${link.href}?subject=${encodeURIComponent(note)}` : link.href
+    write.href = note ? `${link.href}?subject=${encodeURIComponent('Hello from your website')}&body=${encodeURIComponent(note.replace(/\n/g, '\r\n'))}` : link.href
   }
   update()
   input.addEventListener('input', () => {
     solve(0)
     update()
-  })
-  form.addEventListener('submit', (e) => {
-    e.preventDefault()
-    if (input.value.trim()) write.click()
   })
   // Start typing anywhere on the page and it lands in the note.
   const onKeyDown = (e: KeyboardEvent) => {

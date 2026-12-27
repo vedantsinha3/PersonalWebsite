@@ -270,9 +270,13 @@ export function mountCube(root: HTMLElement) {
       frame(start)
     })
 
+  let touring = 0
+  let fromIntro = false
   let drag: { id: number; x: number; y: number; moved: boolean; target: Element | null } | null = null
   stage.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || drag || locked) return
+    // Stopping the intro partway leaves an odd view; a tap goes back to the start, a drag keeps it.
+    fromIntro = touring === lookRun
     lookRun++
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, target: e.target as Element }
     stage.setPointerCapture(e.pointerId)
@@ -283,6 +287,7 @@ export function mountCube(root: HTMLElement) {
     const dy = e.clientY - drag.y
     if (!drag.moved && Math.hypot(dx, dy) < 6) return
     drag.moved = true
+    fromIntro = false
     drag.x = e.clientX
     drag.y = e.clientY
     yaw += dx * 0.5
@@ -300,6 +305,7 @@ export function mountCube(root: HTMLElement) {
       location.hash = link.hash
       return
     }
+    if (fromIntro) void lookTo(...HOME, 300).then(() => (fromIntro = false))
     if (busy) return
     const sticker = target?.closest<HTMLElement>('[data-sticker]')
     const piece = pieces.find((p) => p.el === sticker?.parentElement)
@@ -330,9 +336,8 @@ export function mountCube(root: HTMLElement) {
   root.classList.add('ready')
 
   let before: [number, number] = HOME
-  let touring = 0
   return {
-    /** One slow turn that dips to show the bottom, so all six sides are seen. Any input stops it. */
+    /** One turn that dips to show the bottom, so all six sides are seen. Any input stops it. */
     intro() {
       if (reduced.matches) return
       const run = (touring = ++lookRun)
@@ -340,7 +345,7 @@ export function mountCube(root: HTMLElement) {
       const frame = (now: number) => {
         if (run !== lookRun) return
         start ||= now
-        const t = Math.min(1, (now - start) / 5000)
+        const t = Math.min(1, (now - start) / 1600)
         const k = t * t * (3 - 2 * t)
         yaw = HOME[0] + (t < 1 ? 360 * k : 0)
         pitch = HOME[1] + 60 * Math.sin(Math.PI * k) ** 2
@@ -353,7 +358,7 @@ export function mountCube(root: HTMLElement) {
     async show(id: string, ms: number) {
       // Going straight from one section to another keeps the view from before the first.
       // Nobody chose the view partway through the intro, so that one goes back to the start.
-      if (!locked) before = touring === lookRun ? HOME : [yaw, pitch]
+      if (!locked) before = fromIntro || touring === lookRun ? HOME : [yaw, pitch]
       locked = true
       drag = null
       const section = SECTIONS.find((s) => s.id === id)!
@@ -369,6 +374,7 @@ export function mountCube(root: HTMLElement) {
     where: (id: string) => labels.get(id)!.getBoundingClientRect(),
     async restore(ms: number) {
       await lookTo(...before, ms)
+      fromIntro = false
       locked = false
     },
   }

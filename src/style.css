@@ -25,7 +25,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 img { display: block; width: 100%; height: auto; }
-.shots img, .sheet img { border-radius: 12px; }
+.sheet img { border-radius: 12px; }
 h1, h2 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
 h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); }
 h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
@@ -105,10 +105,13 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .jobs li > p, .more li > p { max-width: 36em; }
 .jobs span, .more a { white-space: nowrap; }
 
+.feature { display: grid; grid-template-columns: calc((100% - 4vw) / 3) minmax(0, 1fr); gap: 20px 4vw; margin-top: clamp(24px, 4vw, 56px); padding-bottom: clamp(32px, 4vw, 56px); }
+.feature h3 { font-size: clamp(2.25rem, 4.2vw, 4rem); letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.25em; }
+.feature .lead { max-width: 28em; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 4vw; margin-top: 28px; }
+.points p { margin-top: 4px; max-width: 32em; }
+h4 { margin: 0; font-size: 1em; font-weight: 700; line-height: 1.35; }
 .projects { background: #fff; }
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 4vw; margin-top: clamp(32px, 5vw, 72px); }
-.shots h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); margin: 20px 0 8px; }
-.shots p { max-width: 34em; }
 .links { display: flex; gap: 22px; margin-top: 10px; font-weight: 600; }
 .links a, .more a { padding-block: 8px; }
 
@@ -158,11 +161,12 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 :is(a, button).tile:hover > span { background: var(--yellow); }
 .tile[data-sticker='D']:hover > span { background: #fff; }
 .note label { display: block; font-weight: 650; }
-.note input {
+.note textarea {
+  display: block; resize: none; line-height: 1.35;
   width: 100%; margin-top: 8px; padding: 12px 14px; font: inherit; font-size: max(1.1rem, 16px); font-weight: 550;
   color: var(--ink); background: #fff; border: 0; border-radius: 10px;
 }
-.note input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 0; }
+.note textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 0; }
 .note p { margin-top: 8px; font-size: 1rem; line-height: 1.4; max-width: 30em; }
 .tile:focus-visible { outline: none; }
 .tile:focus-visible > span { box-shadow: inset 0 0 0 0.04em var(--ink); background: var(--yellow); }
@@ -207,6 +211,10 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .panel[data-section='about'] .lead { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.15; margin-top: 0; }
 .panel .about { margin-top: 20px; }
 .panel[data-section='contact'] { overflow-x: hidden; }
+.shot { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 4vw; align-items: center; padding-block: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); }
+.shot img { border-radius: 12px; }
+.shot h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); margin-bottom: 8px; }
+.resume-text { display: none; }
 .sheet { display: block; max-width: 850px; margin-top: 16px; }
 .panel .clock { max-width: none; font-size: clamp(5.5rem, min(25vw, 38vh), 26rem); }
 .panel .timer { margin-block: 20px; }
@@ -219,9 +227,10 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   background: var(--fill); color: inherit; border: 0; border-radius: 10px; cursor: pointer;
 }
 .panel .close:hover { background: color-mix(in srgb, currentColor 20%, transparent); }
-.panel .jobs { margin-top: 20px; }
-.panel .shots { margin-top: 20px; gap: 32px 4vw; }
-.panel .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4vw; margin-top: 40px; }
+.panel .jobs { margin-top: 0; }
+.panel .feature { margin-top: 20px; }
+.panel .feature h3 { font-size: clamp(2.25rem, 4.2vw, 4rem); }
+.panel .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4vw; margin-top: 0; }
 .panel .more li { display: block; }
 .panel .more p { margin-block: 6px; }
 .locked { overflow: hidden; }
@@ -229,7 +238,6 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 @media (min-width: 1201px) {
   .panel { font-size: 1.2rem; }
   .panel h3 { font-size: 1.5rem; }
-  .panel .shots h3 { font-size: 2rem; }
   .panel .jobs li { padding-block: 26px; }
 }
 @media (max-width: 860px) {
@@ -244,9 +252,14 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   .note { order: 1; }
   .panel .ways > :is(.lead, ul) { order: 2; }
   .board { font-size: min((100vw - 2 * var(--gutter)) / 6, 110px); }
-  .split, .about, .shots, .panel .shots, .panel .more { grid-template-columns: minmax(0, 1fr); }
+  .split, .about, .feature, .points, .shot, .panel .more { grid-template-columns: minmax(0, 1fr); }
   .jobs li, .more li { grid-template-columns: minmax(0, 1fr); }
-  .more a { justify-self: start; }
+  .sheet { display: none; }
+  .resume-text { display: block; margin-top: 16px; }
+  .resume-text h3 { margin-top: 32px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .resume-text h4, .resume-text h3 + p { margin-top: 18px; }
+  .resume-text ul { margin-top: 8px; padding-left: 1.1em; list-style: disc; }
+  .resume-text li + li { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
