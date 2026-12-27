@@ -60,14 +60,44 @@ export function mountTimer(root: HTMLElement) {
   clock.addEventListener('pointercancel', cancel)
   clock.addEventListener('blur', cancel)
   clock.addEventListener('contextmenu', (e) => e.preventDefault())
-  clock.addEventListener('keydown', (e) => {
-    if (e.key !== ' ' && e.key !== 'Enter') return
+
+  // Keys work anywhere in the panel, so a cuber can reach for space without clicking first.
+  let heldKey = ''
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!clock.closest('dialog')?.open || e.key === 'Escape' || e.metaKey || e.ctrlKey || e.altKey) return
+    if (e.key === heldKey) {
+      e.preventDefault()
+      return
+    }
+    if (e.repeat) return
+    if (state !== 'running') {
+      // Links and other buttons keep their own space and Enter.
+      const control = (e.target as Element).closest('a, button')
+      const starts = control === clock ? e.key === ' ' || e.key === 'Enter' : !control && e.key === ' '
+      if (!starts) return
+    }
     e.preventDefault()
-    if (!e.repeat) press()
-  })
-  clock.addEventListener('keyup', (e) => {
-    if (e.key !== ' ' && e.key !== 'Enter') return
+    heldKey = e.key
+    press()
+  }
+  const onKeyUp = (e: KeyboardEvent) => {
+    if (e.key !== heldKey) return
     e.preventDefault()
+    heldKey = ''
     release()
-  })
+  }
+  const forgetKey = () => {
+    heldKey = ''
+    cancel()
+  }
+  document.addEventListener('keydown', onKeyDown)
+  document.addEventListener('keyup', onKeyUp)
+  addEventListener('blur', forgetKey)
+
+  return () => {
+    clearTimeout(holdTimer)
+    document.removeEventListener('keydown', onKeyDown)
+    document.removeEventListener('keyup', onKeyUp)
+    removeEventListener('blur', forgetKey)
+  }
 }

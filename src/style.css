@@ -66,6 +66,8 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   -webkit-user-select: none;
 }
 .stage:active { cursor: grabbing; }
+/* Dragging the cube itself tilts it; the space around it still scrolls the page. */
+.cube { touch-action: none; }
 .cube, .piece { position: relative; width: 1em; height: 1em; transform-style: preserve-3d; }
 .piece { position: absolute; inset: 0; }
 .piece i { position: absolute; inset: 0; background: #1b1b1b; border-radius: 0.02em; backface-visibility: hidden; }
@@ -116,6 +118,12 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 }
 .split p { max-width: 38em; }
 .split .lead { max-width: 24em; margin-bottom: 1em; }
+.about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px 5vw; align-items: start; }
+.about p + p { margin-top: 1em; }
+.photos { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: end; }
+.photos figure { margin: 0; }
+.photos img { border-radius: 12px; }
+.photos figcaption { margin-top: 8px; font-size: 0.95rem; line-height: 1.35; color: var(--quiet); }
 .cubing { background: #ff6a00; }
 .contact { background: var(--blue); color: #fff; }
 .contact li, .panel[data-section='contact'] li { font-size: clamp(1.25rem, 3vw, 2.5rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
@@ -130,6 +138,7 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   background: var(--ink); color: #fff; border: 0; border-radius: 16px; cursor: pointer;
   touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+.clock:focus-visible { outline-color: var(--ink); }
 .clock[data-state='holding'] { color: #ff8a7a; }
 .clock[data-state='ready'] { color: #4be08a; }
 
@@ -157,7 +166,8 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .panel[data-section='resume'] { background: var(--yellow); color: var(--ink); }
 .panel:is([data-section='about'], [data-section='cubing']) p { max-width: 38em; }
 .panel:is([data-section='about'], [data-section='cubing']) .lead { max-width: 22em; margin-block: 24px 1em; }
-.panel[data-section='about'] .lead { font-size: clamp(1.6rem, 3.4vw, 3.1rem); line-height: 1.15; }
+.panel[data-section='about'] .lead { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.15; margin-top: 0; }
+.panel .about { margin-top: 20px; }
 .panel[data-section='contact'] ul { margin-top: 24px; }
 .panel[data-section='contact'] li { font-size: clamp(1.4rem, 5vw, 4.25rem); }
 .sheet { display: block; max-width: 850px; margin-top: 16px; }
@@ -191,7 +201,7 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   h1 { font-size: 13.6vw; margin-bottom: 0.32em; }
   .stage { flex: none; font-size: min(17vw, 100px); min-height: 4.8em; }
   .status { margin-left: 0; }
-  .split, .shots, .panel .shots, .panel .more { grid-template-columns: minmax(0, 1fr); }
+  .split, .about, .shots, .panel .shots, .panel .more { grid-template-columns: minmax(0, 1fr); }
   .jobs li, .more li { grid-template-columns: minmax(0, 1fr); }
   .more a { justify-self: start; }
 }

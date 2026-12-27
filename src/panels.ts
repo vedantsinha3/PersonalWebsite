@@ -16,6 +16,7 @@ export function mountPanels(cube: Cube) {
   let current: string | null = null
   let cameFromPage = false
   let ownCloses = 0
+  let unmountTimer: (() => void) | undefined
 
   const sectionIn = (hash: string) => SECTIONS.find((s) => hash === `#/${s.id}` || hash === `#${s.id}`)?.id ?? null
   const wanted = () => sectionIn(location.hash)
@@ -47,7 +48,9 @@ export function mountPanels(cube: Cube) {
     })
     dialog.replaceChildren(bar, ...copy.children, others)
     dialog.dataset.section = id
-    dialog.querySelectorAll<HTMLElement>('.timer').forEach(mountTimer)
+    unmountTimer?.()
+    const timer = dialog.querySelector<HTMLElement>('.timer')
+    unmountTimer = timer ? mountTimer(timer) : undefined
     dialog.scrollTop = 0
   }
 
@@ -73,6 +76,8 @@ export function mountPanels(cube: Cube) {
     const from = await cube.show(id, instant ? 0 : 480)
     fill(id)
     dialog.showModal()
+    // Otherwise Close has focus, and pressing space to start the timer would leave the page.
+    dialog.querySelector<HTMLElement>('.clock')?.focus({ preventScroll: true })
     if (!instant) (await animate([stickerClip(from), 'inset(0px round 0px)'], [0, 0, 1], 420))?.()
     document.documentElement.classList.add('locked')
   }
@@ -128,4 +133,5 @@ export function mountPanels(cube: Cube) {
   })
 
   if (wanted()) void queue(true)
+  else cube.intro()
 }

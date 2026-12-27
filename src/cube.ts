@@ -226,7 +226,7 @@ export function mountCube(root: HTMLElement) {
 
   for (const p of pieces) paint(p, p.m)
   for (const move of parse(OPENING)) commit(move)
-  status.textContent = 'Tap a label to open it. Drag to look around.'
+  status.textContent = 'Tap a label to open it, or any other sticker to turn that side. Drag to look around.'
 
   scrambleBtn.addEventListener('click', () => {
     if (busy) return
@@ -319,19 +319,41 @@ export function mountCube(root: HTMLElement) {
     if (face in FACES) play([{ face, turns: e.shiftKey ? -1 : 1 }], 160)
     else if (e.key === 'ArrowLeft') yaw -= 15
     else if (e.key === 'ArrowRight') yaw += 15
+    else if (e.key === 'ArrowUp') pitch = Math.min(85, pitch + 15)
+    else if (e.key === 'ArrowDown') pitch = Math.max(-85, pitch - 15)
     else return
     e.preventDefault()
+    lookRun++
     look()
   })
 
   root.classList.add('ready')
 
   let before: [number, number] = HOME
+  let touring = 0
   return {
+    /** One slow turn that dips to show the bottom, so all six sides are seen. Any input stops it. */
+    intro() {
+      if (reduced.matches) return
+      const run = (touring = ++lookRun)
+      let start = 0
+      const frame = (now: number) => {
+        if (run !== lookRun) return
+        start ||= now
+        const t = Math.min(1, (now - start) / 5000)
+        const k = t * t * (3 - 2 * t)
+        yaw = HOME[0] + (t < 1 ? 360 * k : 0)
+        pitch = HOME[1] + 60 * Math.sin(Math.PI * k) ** 2
+        look()
+        if (t < 1) requestAnimationFrame(frame)
+      }
+      requestAnimationFrame(frame)
+    },
     /** Turn to a section's side and return its center sticker's place on screen. */
     async show(id: string, ms: number) {
       // Going straight from one section to another keeps the view from before the first.
-      if (!locked) before = [yaw, pitch]
+      // Nobody chose the view partway through the intro, so that one goes back to the start.
+      if (!locked) before = touring === lookRun ? HOME : [yaw, pitch]
       locked = true
       drag = null
       const section = SECTIONS.find((s) => s.id === id)!
