@@ -2,6 +2,7 @@
 // into a full-screen panel. The address (#/work) is the source of truth, so Back,
 // Forward and shared links all work. Content is copied from the page itself.
 import { SECTIONS, sideLinks, type mountCube } from './cube'
+import { mountAddress } from './contact'
 import { mountTimer } from './timer'
 
 type Cube = ReturnType<typeof mountCube>
@@ -48,6 +49,7 @@ export function mountPanels(cube: Cube) {
     })
     dialog.replaceChildren(bar, ...copy.children, others)
     dialog.dataset.section = id
+    dialog.querySelectorAll<HTMLElement>('.reach').forEach(mountAddress)
     unmountTimer?.()
     const timer = dialog.querySelector<HTMLElement>('.timer')
     unmountTimer = timer ? mountTimer(timer) : undefined

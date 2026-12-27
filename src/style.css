@@ -126,8 +126,37 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .photos figcaption { margin-top: 8px; font-size: 0.95rem; line-height: 1.35; color: var(--quiet); }
 .cubing { background: #ff6a00; }
 .contact { background: var(--blue); color: #fff; }
-.contact li, .panel[data-section='contact'] li { font-size: clamp(1.25rem, 3vw, 2.5rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; }
-.contact li a, .panel[data-section='contact'] li a { display: inline-block; padding-block: 0.3em; }
+.ways li a { display: inline-block; padding-block: 8px; font-size: clamp(1.25rem, 1.7vw, 1.6rem); font-weight: 650; letter-spacing: -0.01em; }
+.copy-status:not(.shown) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The address as one side of a cube. 1em is one sticker, as on the cube itself. */
+.panel .reach { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px clamp(32px, 4vw, 64px); margin-top: 12px; }
+.panel .ways { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.panel .ways .lead { margin: 0; }
+.board { font-size: max(56px, min((100vw - 2 * var(--gutter)) * 0.11, (100dvh - 220px) / 4)); width: 6em; transform: perspective(16em); transform-style: preserve-3d; }
+.layer {
+  position: relative; height: 1em; transform-style: preserve-3d; transform: translateZ(-0.5em) rotateY(180deg);
+  animation: solve 0.75s calc(0.65s + var(--row) * 0.2s) cubic-bezier(0.5, 0, 0.15, 1) backwards;
+}
+@keyframes solve { from { transform: translateZ(-0.5em) rotateY(var(--from)); } }
+.side { position: absolute; inset: 0; display: flex; background: #1b1b1b; backface-visibility: hidden; }
+.before { transform: translateZ(0.5em); }
+.after { transform: rotateY(180deg) translateZ(0.5em); }
+.left, .right { width: 1em; left: 2.5em; right: auto; }
+.left { transform: rotateY(-90deg) translateZ(3em); }
+.right { transform: rotateY(90deg) translateZ(3em); }
+.top { transform: rotateX(90deg) translateZ(0.5em); }
+.bottom { transform: rotateX(-90deg) translateZ(0.5em); }
+.letters { display: flex; text-decoration: none; }
+.tile { flex: none; width: 1em; height: 1em; padding: 0.022em; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: none; }
+.tile:is([data-sticker='B'], [data-sticker='R']) { color: #fff; }
+.tile > span { display: grid; place-items: center; height: 100%; border-radius: 0.21em; background: var(--c); line-height: 1; font-size: 0.62em; font-weight: 650; }
+:is(a, button).tile { cursor: pointer; }
+:is(a, button).tile > span { font-size: 0.28em; font-weight: 700; font-stretch: 68%; border-radius: 0.46em; }
+:is(a, button).tile:hover > span { background: var(--yellow); }
+.letters:hover .tile > span { background: #0a57c9; }
+.tile:focus-visible { outline: none; }
+.tile:focus-visible > span { box-shadow: inset 0 0 0 0.04em var(--ink); background: var(--yellow); }
 
 .timer { margin-block: 32px; }
 .scramble { font-weight: 600; word-spacing: 0.25em; }
@@ -168,8 +197,7 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .panel:is([data-section='about'], [data-section='cubing']) .lead { max-width: 22em; margin-block: 24px 1em; }
 .panel[data-section='about'] .lead { font-size: clamp(1.6rem, 3vw, 2.75rem); line-height: 1.15; margin-top: 0; }
 .panel .about { margin-top: 20px; }
-.panel[data-section='contact'] ul { margin-top: 24px; }
-.panel[data-section='contact'] li { font-size: clamp(1.4rem, 5vw, 4.25rem); }
+.panel[data-section='contact'] { overflow-x: hidden; }
 .sheet { display: block; max-width: 850px; margin-top: 16px; }
 .panel .clock { max-width: none; font-size: clamp(5.5rem, min(25vw, 38vh), 26rem); }
 .panel .timer { margin-block: 20px; }
@@ -201,8 +229,13 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   h1 { font-size: 13.6vw; margin-bottom: 0.32em; }
   .stage { flex: none; font-size: min(17vw, 100px); min-height: 4.8em; }
   .status { margin-left: 0; }
+  .panel .reach { grid-template-columns: minmax(0, 1fr); }
+  .board { font-size: min((100vw - 2 * var(--gutter)) / 6, 110px); }
   .split, .about, .shots, .panel .shots, .panel .more { grid-template-columns: minmax(0, 1fr); }
   .jobs li, .more li { grid-template-columns: minmax(0, 1fr); }
   .more a { justify-self: start; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .layer { animation: none; }
+}
