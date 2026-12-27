@@ -17,7 +17,7 @@ export function mountPanels(cube: Cube) {
   let current: string | null = null
   let cameFromPage = false
   let ownCloses = 0
-  let unmountTimer: (() => void) | undefined
+  let unmount: (() => void) | undefined
 
   const sectionIn = (hash: string) => SECTIONS.find((s) => hash === `#/${s.id}` || hash === `#${s.id}`)?.id ?? null
   const wanted = () => sectionIn(location.hash)
@@ -49,10 +49,10 @@ export function mountPanels(cube: Cube) {
     })
     dialog.replaceChildren(bar, ...copy.children, others)
     dialog.dataset.section = id
-    dialog.querySelectorAll<HTMLElement>('.reach').forEach(mountAddress)
-    unmountTimer?.()
+    unmount?.()
     const timer = dialog.querySelector<HTMLElement>('.timer')
-    unmountTimer = timer ? mountTimer(timer) : undefined
+    const reach = dialog.querySelector<HTMLElement>('.reach')
+    unmount = timer ? mountTimer(timer) : reach ? mountAddress(reach) : undefined
     dialog.scrollTop = 0
   }
 

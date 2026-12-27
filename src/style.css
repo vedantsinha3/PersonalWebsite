@@ -134,11 +134,13 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .panel .ways { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .panel .ways .lead { margin: 0; }
 .board { font-size: max(56px, min((100vw - 2 * var(--gutter)) * 0.11, (100dvh - 220px) / 4)); width: 6em; transform: perspective(16em); transform-style: preserve-3d; }
+.board { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.board:active { cursor: grabbing; }
 .layer {
-  position: relative; height: 1em; transform-style: preserve-3d; transform: translateZ(-0.5em) rotateY(180deg);
-  animation: solve 0.75s calc(0.65s + var(--row) * 0.2s) cubic-bezier(0.5, 0, 0.15, 1) backwards;
+  position: relative; height: 1em; transform-style: preserve-3d; transform: translateZ(-0.5em) rotateY(var(--turn));
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.15, 1);
 }
-@keyframes solve { from { transform: translateZ(-0.5em) rotateY(var(--from)); } }
+.layer.held { transition: none; }
 .side { position: absolute; inset: 0; display: flex; background: #1b1b1b; backface-visibility: hidden; }
 .before { transform: translateZ(0.5em); }
 .after { transform: rotateY(180deg) translateZ(0.5em); }
@@ -147,14 +149,21 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 .right { transform: rotateY(90deg) translateZ(3em); }
 .top { transform: rotateX(90deg) translateZ(0.5em); }
 .bottom { transform: rotateX(-90deg) translateZ(0.5em); }
-.letters { display: flex; text-decoration: none; }
+.letters { display: flex; }
 .tile { flex: none; width: 1em; height: 1em; padding: 0.022em; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: none; }
 .tile:is([data-sticker='B'], [data-sticker='R']) { color: #fff; }
 .tile > span { display: grid; place-items: center; height: 100%; border-radius: 0.21em; background: var(--c); line-height: 1; font-size: 0.62em; font-weight: 650; }
 :is(a, button).tile { cursor: pointer; }
 :is(a, button).tile > span { font-size: 0.28em; font-weight: 700; font-stretch: 68%; border-radius: 0.46em; }
 :is(a, button).tile:hover > span { background: var(--yellow); }
-.letters:hover .tile > span { background: #0a57c9; }
+.tile[data-sticker='D']:hover > span { background: #fff; }
+.note label { display: block; font-weight: 650; }
+.note input {
+  width: 100%; margin-top: 8px; padding: 12px 14px; font: inherit; font-size: max(1.1rem, 16px); font-weight: 550;
+  color: var(--ink); background: #fff; border: 0; border-radius: 10px;
+}
+.note input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 0; }
+.note p { margin-top: 8px; font-size: 1rem; line-height: 1.4; max-width: 30em; }
 .tile:focus-visible { outline: none; }
 .tile:focus-visible > span { box-shadow: inset 0 0 0 0.04em var(--ink); background: var(--yellow); }
 
@@ -229,7 +238,11 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
   h1 { font-size: 13.6vw; margin-bottom: 0.32em; }
   .stage { flex: none; font-size: min(17vw, 100px); min-height: 4.8em; }
   .status { margin-left: 0; }
-  .panel .reach { grid-template-columns: minmax(0, 1fr); }
+  .panel .reach { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* The note sits right under the board, so both stay in view above a phone's keyboard. */
+  .panel .ways { display: contents; }
+  .note { order: 1; }
+  .panel .ways > :is(.lead, ul) { order: 2; }
   .board { font-size: min((100vw - 2 * var(--gutter)) / 6, 110px); }
   .split, .about, .shots, .panel .shots, .panel .more { grid-template-columns: minmax(0, 1fr); }
   .jobs li, .more li { grid-template-columns: minmax(0, 1fr); }
@@ -237,5 +250,5 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 9rem); margin-bottom: 0.4em; margin-left: -
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .layer { animation: none; }
+  .layer { transition: none; }
 }
